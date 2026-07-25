@@ -1,3 +1,14 @@
+if (localStorage.getItem("isLoggedIn") !== "true") {
+
+    window.location.href = "index.html";
+
+}
+const upcomingCompany = document.getElementById("upcomingCompany");
+const upcomingRole = document.getElementById("upcomingRole");
+const upcomingDate = document.getElementById("upcomingDate");
+const daysLeft = document.getElementById("daysLeft");
+
+const toast = document.getElementById("toast");
 const goalCount = document.getElementById("goalCount");
 const progressFill = document.getElementById("progressFill");
 const progressText = document.getElementById("progressText");
@@ -20,7 +31,17 @@ const saveBtn = document.getElementById("saveBtn");
 const companyInput = document.getElementById("company");
 const roleInput = document.getElementById("role");
 const statusInput = document.getElementById("status");
-const dateInput = document.getElementById("date");
+const interviewDateInput = document.getElementById("interviewDate");
+
+const logoutBtn = document.getElementById("logoutBtn");
+
+logoutBtn.addEventListener("click", function () {
+
+    localStorage.removeItem("isLoggedIn");
+
+    window.location.href = "index.html";
+
+});
 
 const tableBody = document.getElementById("applicationTableBody");
 /* ===========================
@@ -34,6 +55,8 @@ let currentSearch = "";
 let statusChart;
 
 function closeModal() {
+
+    console.log("closeModal called");
 
     editingId = null;
     form.reset();
@@ -59,11 +82,12 @@ saveBtn.addEventListener("click", function (event) {
     const company = companyInput.value.trim();
     const role = roleInput.value.trim();
     const status = statusInput.value;
-    const date = dateInput.value;
+    const interviewDate = interviewDateInput.value;
+    const isEditing = editingId !== null;
 
     // Validation
-    if (company === "" || role === "" || date === "") {
-        alert("Please fill all fields.");
+    if (company === "" || role === "" || interviewDate === "") {
+        showToast("⚠ Please fill all fields");
         return;
     }
 
@@ -80,7 +104,7 @@ saveBtn.addEventListener("click", function (event) {
         application.company = company;
         application.role = role;
         application.status = status;
-        application.date = date;
+        application.interviewDate = interviewDate;
 
         editingId = null;
 
@@ -98,7 +122,7 @@ saveBtn.addEventListener("click", function (event) {
             company: company,
             role: role,
             status: status,
-            date: date
+            interviewDate: interviewDate
 
         };
 
@@ -115,8 +139,19 @@ saveBtn.addEventListener("click", function (event) {
     updateDashboard();
     updateGoalProgress();
     updateChart();
+    updateUpcomingInterview();
+
+    if (isEditing) {
+        showToast("✏️ Application Updated");
+    } else {
+        showToast("✅ Application Added");
+    }
+
+    console.log("Before close");
 
     closeModal();
+
+    console.log("After close");
 
 });
 document.addEventListener("click", function (event) {
@@ -135,7 +170,7 @@ document.addEventListener("click", function (event) {
     companyInput.value = application.company;
     roleInput.value = application.role;
     statusInput.value = application.status;
-    dateInput.value = application.date;
+    interviewDateInput.value = application.interviewDate;
 
     modal.style.display = "flex";
 
@@ -144,6 +179,7 @@ loadApplications();
 updateDashboard();
 updateGoalProgress();
 updateChart();
+updateUpcomingInterview();
 
 document.addEventListener("click", function (event) {
 
@@ -167,6 +203,9 @@ document.addEventListener("click", function (event) {
         updateDashboard();
         updateGoalProgress();
         updateChart();
+        updateUpcomingInterview();
+
+        showToast("🗑️ Application Deleted");
 
     }
 
@@ -210,6 +249,46 @@ function updateGoalProgress(){
     progressFill.style.width = percentage + "%";
 
     progressText.textContent = Math.round(percentage) + "% Completed";
+
+}
+function updateUpcomingInterview() {
+
+    const upcomingInterviews = applications.filter(function(application){
+
+        return application.interviewDate &&
+               new Date(application.interviewDate) >= new Date();
+
+    });
+
+    if(upcomingInterviews.length===0){
+
+        upcomingCompany.textContent="-";
+        upcomingRole.textContent="-";
+        upcomingDate.textContent="-";
+        daysLeft.textContent="No Upcoming Interview";
+
+        return;
+
+    }
+
+    upcomingInterviews.sort(function(a,b){
+
+        return new Date(a.interviewDate)-new Date(b.interviewDate);
+
+    });
+
+    const nextInterview=upcomingInterviews[0];
+
+    upcomingCompany.textContent=nextInterview.company;
+    upcomingRole.textContent=nextInterview.role;
+    upcomingDate.textContent=nextInterview.interviewDate;
+
+    const today=new Date();
+    const interview=new Date(nextInterview.interviewDate);
+
+    const diff=Math.ceil((interview-today)/(1000*60*60*24));
+
+    daysLeft.textContent="⏳ "+diff+" Day(s) Left";
 
 }
 /* Chart Update Function */
@@ -334,35 +413,35 @@ function loadApplications() {
                 company: "Cognizant",
                 role: "Programmer Analyst Trainee",
                 status: "Applied",
-                date: "12 Jul 2026"
+                interviewDate: "2026-07-12"
             },
             {
                 id: 2,
                 company: "Infosys",
                 role: "System Engineer",
                 status: "Applied",
-                date: "20 Jul 2026"
+                interviewDate: "2026-07-12"
             },
             {
                 id: 3,
                 company: "TCS",
                 role: "Ninja",
                 status: "Interview",
-                date: "18 Jul 2026"
+                interviewDate: "2026-07-12"
             },
             {
                 id: 4,
                 company: "Accenture",
                 role: "ASE",
                 status: "Selected",
-                date: "15 Jul 2026"
+                interviewDate: "2026-07-12"
             },
             {
                 id: 5,
                 company: "Wipro",
                 role: "System Engineer",
                 status: "Rejected",
-                date: "10 Jul 2026"
+                interviewDate: "2026-07-12"
             }
         ];
             saveToLocalStorage();
@@ -388,7 +467,7 @@ function renderApplications(applicationList) {
             <td>${application.company}</td>
             <td>${application.role}</td>
             <td><span class="status ${statusClass}">${application.status}</span></td>
-            <td>${application.date}</td>
+            <td>${application.interviewDate}</td>
             <td>
                 <button class="editBtn">✏️ Edit</button>
                 <button class="deleteBtn">🗑 Delete</button>
@@ -460,3 +539,16 @@ filterButtons.forEach(function(button) {
     });
 
 });
+function showToast(message){
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    setTimeout(function(){
+
+        toast.classList.remove("show");
+
+    },3000);
+
+}
