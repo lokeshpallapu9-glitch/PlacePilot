@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Journal - PlacePilot</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/journal.css">
+
+    <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2 class="logo">
+            <i class="fa-solid fa-paper-plane"></i>
+            PlacePilot
+        </h2>
+
+        <nav>
+            <ul>
+                <li>
+                    <a href="dashboard.html">
+                        <i class="fa-solid fa-house"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="companies.html">
+                        <i class="fa-solid fa-building"></i>
+                        Companies
+                    </a>
+                </li>
+
+                <li>
+                    <a href="applications.html">
+                        <i class="fa-solid fa-file"></i>
+                        Applications
+                    </a>
+                </li>
+
+                <li>
+                    <a href="interviews.html">
+                        <i class="fa-solid fa-user-group"></i>
+                        Interviews
+                    </a>
+                </li>
+
+                <li class="active">
+                    <a href="journal.html">
+                        <i class="fa-solid fa-book"></i>
+                        Journal
+                    </a>
+                </li>
+
+                <li>
+                    <a href="analytics.html">
+                        <i class="fa-solid fa-chart-column"></i>
+                        Analytics
+                    </a>
+                </li>
+
+                <li>
+                    <a href="settings.html">
+                        <i class="fa-solid fa-gear"></i>
+                        Settings
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <h1>Journal</h1>
+
+            <p>Welcome back, Lokesh 👋</p>
+
+        </header>
+
+        <div class="journal-container">
+
+            <div class="journal-header">
+
+                <h2>📝 Placement Journal</h2>
+
+                <p>Write your daily placement progress.</p>
+
+            </div>
+
+            <div class="journal-box">
+
+                <label>📚 What did you learn today?</label>
+
+                <textarea
+                    id="todayNotes"
+                    placeholder="Example: Solved 5 DSA problems and practiced aptitude..."
+                ></textarea>
+
+                <label>🎯 Tomorrow's Goal</label>
+
+                <textarea
+                    id="tomorrowGoal"
+                    placeholder="Example: Complete Binary Trees and practice 20 aptitude questions..."
+                ></textarea>
+
+                <button id="saveJournalBtn">
+                    Save Journal
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../js/journal.js"></script>
+
+</body>
+
+</html>

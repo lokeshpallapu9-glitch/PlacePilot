@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics - PlacePilot</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/analytics.css">
+
+    <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2 class="logo">
+            <i class="fa-solid fa-paper-plane"></i>
+            PlacePilot
+        </h2>
+
+        <nav>
+            <ul>
+                <li>
+                    <a href="dashboard.html">
+                        <i class="fa-solid fa-house"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="companies.html">
+                        <i class="fa-solid fa-building"></i>
+                        Companies
+                    </a>
+                </li>
+
+                <li>
+                    <a href="applications.html">
+                        <i class="fa-solid fa-file"></i>
+                        Applications
+                    </a>
+                </li>
+
+                <li>
+                    <a href="interviews.html">
+                        <i class="fa-solid fa-user-group"></i>
+                        Interviews
+                    </a>
+                </li>
+
+                <li>
+                    <a href="journal.html">
+                        <i class="fa-solid fa-book"></i>
+                        Journal
+                    </a>
+                </li>
+
+                <li class="active">
+                    <a href="analytics.html">
+                        <i class="fa-solid fa-chart-column"></i>
+                        Analytics
+                    </a>
+                </li>
+
+                <li>
+                    <a href="settings.html">
+                        <i class="fa-solid fa-gear"></i>
+                        Settings
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <h1>Analytics</h1>
+
+            <p>Welcome back, Lokesh 👋</p>
+
+        </header>
+
+        <!-- KEEP YOUR EXISTING ANALYTICS CONTENT BELOW -->
+
+        <div class="analytics-container">
+
+            <div class="analytics-cards">
+
+                <div class="analytics-card total-card">
+                    <h3>Total Applications</h3>
+                    <h2 id="totalApplications">0</h2>
+                </div>
+
+                <div class="analytics-card applied-card">
+                    <h3>Applied</h3>
+                    <h2 id="appliedCount">0</h2>
+                </div>
+
+                <div class="analytics-card interview-card">
+                    <h3>Interview</h3>
+                    <h2 id="interviewCount">0</h2>
+                </div>
+
+                <div class="analytics-card selected-card">
+                    <h3>Selected</h3>
+                    <h2 id="selectedCount">0</h2>
+                </div>
+
+                <div class="analytics-card rejected-card">
+                    <h3>Rejected</h3>
+                    <h2 id="rejectedCount">0</h2>
+                </div>
+
+                <div class="analytics-card success-card">
+                    <h3>Success Rate</h3>
+                    <h2 id="successRate">0%</h2>
+                </div>
+
+            </div>
+
+            <div class="analytics-bottom">
+
+                <div class="analytics-box">
+
+                    <h2>Status Summary</h2>
+
+                    <div id="statusSummary"></div>
+
+                </div>
+
+                <div class="analytics-box">
+
+                    <h2>Top Companies</h2>
+
+                    <div id="topCompanies"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../js/analytics.js"></script>
+
+</body>

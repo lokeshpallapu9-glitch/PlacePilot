@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Details</title>
+    <link rel="stylesheet" href="../css/company-details.css">
+</head>
+<body>
+    <a href="companies.html" class="back-btn">← Back to Companies</a>
+    <div class="company-card">
+
+        <h2 id="companyName"></h2>
+
+        <p>
+            <strong>Role:</strong>
+            <span id="role"></span>
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            <span id="status"></span>
+        </p>
+
+        <p>
+            <strong>Interview Date:</strong>
+            <span id="interviewDate"></span>
+        </p>
+
+        <p>
+            <strong>Total Applications:</strong>
+            <span id="totalApplications"></span>
+        </p>
+        <h3>Application History</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Interview Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="applicationHistory"></tbody>
+        </table>
+        <h3>Notes</h3>
+        <textarea
+            id="notes"
+            rows="5"
+            placeholder="Write interview experience, HR feedback, preparation notes...">
+        </textarea>
+        <button id="saveNotesBtn">Save Notes</button>
+
+</div>
+
+    <script src="../js/company-details.js"></script>
+</body>
+</html>

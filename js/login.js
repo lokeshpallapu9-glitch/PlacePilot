@@ -41,7 +41,7 @@ loginForm.addEventListener("submit", function (event) {
 
         localStorage.setItem("isLoggedIn", "true");
 
-        window.location.href = "dashboard.html";
+        window.location.href = "pages/dashboard.html";
 
     } else {
 

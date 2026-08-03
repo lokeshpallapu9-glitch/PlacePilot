@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PlacePilot</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
@@ -19,15 +19,52 @@
         <nav>
             <ul>
                 <li class="active">
-                    <i class="fa-solid fa-house"></i> 
-                    Dashboard
+                    <a href="dashboard.html">
+                        <i class="fa-solid fa-house"></i>
+                        Dashboard
+                    </a>
                 </li>
-                <li><i class="fa-solid fa-building"></i> Companies</li>
-                <li><i class="fa-solid fa-file"></i> Applications</li>
-                <li><i class="fa-solid fa-user-group"></i> Interviews</li>
-                <li><i class="fa-solid fa-book"></i> Journal</li>
-                <li><i class="fa-solid fa-chart-column"></i> Analytics</li>
-                <li><i class="fa-solid fa-gear"></i> Settings</li>
+
+                <li>
+                    <a href="companies.html">
+                        <i class="fa-solid fa-building"></i>
+                        Companies
+                    </a>
+                </li>
+
+                <li>
+                    <a href="applications.html">
+                        <i class="fa-solid fa-file"></i>
+                        Applications
+                    </a>
+                </li>
+
+                <li>
+                    <a href="interviews.html">
+                        <i class="fa-solid fa-user-group"></i>
+                        Interviews
+                    </a>
+                </li>
+                <li>
+                    <a href="journal.html">
+                        <i class="fa-solid fa-book"></i>
+                        Journal
+                    </a>
+                </li>
+
+                <li>
+                    <a href="analytics.html">
+                        <i class="fa-solid fa-chart-column"></i>
+                        Analytics
+                    </a>
+                </li>
+
+                <li>
+                    <a href="settings.html">
+                        <i class="fa-solid fa-gear"></i>
+                        Settings
+                    </a>
+                </li>
             </ul>
         </nav>
     </aside>
@@ -52,7 +89,6 @@
 
             </div>
 
-        </header>
         </header>
         <section class="cards">
             <div class="card">
@@ -201,7 +237,7 @@
 </div>
   <div id="toast"></div>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="js/app.js"></script>
+  <script src="../js/app.js"></script>
 </body>
 </html>
 

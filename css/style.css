@@ -1,88 +1,158 @@
-*{
+/* ===========================
+   Global Styles
+=========================== */
+
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-body{
+
+body {
     font-family: 'Poppins', sans-serif;
     background-color: #F5F7FB;
 }
-.container{
+
+.container {
     display: flex;
     min-height: 100vh;
 }
-.sidebar{
+
+/* ===========================
+   Sidebar
+=========================== */
+
+.sidebar {
     width: 260px;
     background-color: #1E293B;
     color: white;
-    padding: 20px;
+    padding: 25px 20px;
+    min-height: 100vh;
 }
-.logo{
-    font-size: 24px;
+
+/* Logo */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-size: 28px;
     font-weight: 700;
-    text-align: center;
     margin-bottom: 40px;
 }
-nav ul{
+
+.logo i {
+    font-size: 26px;
+    color: #3B82F6;
+}
+
+/* Navigation */
+
+.sidebar nav ul {
     list-style: none;
 }
-nav ul li{
-    padding: 15px;
+
+.sidebar nav ul li {
     margin-bottom: 10px;
-    cursor: pointer;
-    border-radius: 8px;
 }
-.active{
-    background-color:#3B82F6;
+
+.sidebar nav ul li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: white;
+    padding: 14px 18px;
+    border-radius: 10px;
+    transition: 0.3s;
+    font-size: 16px;
+    font-weight: 500;
 }
-/*Main content styling*/
-.main-content{
+
+.sidebar nav ul li a i {
+    width: 22px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.sidebar nav ul li a:hover {
+    background-color: #334155;
+}
+
+.sidebar nav ul li.active a {
+    background-color: #3B82F6;
+}
+
+/* ===========================
+   Main Content
+=========================== */
+
+.main-content {
     flex: 1;
     padding: 30px;
 }
-.top-header{
+
+/* Header */
+
+.top-header {
     margin-bottom: 30px;
 }
-.top-header h1{
+
+.top-header h1 {
     font-size: 32px;
     color: #1E293B;
 }
-.top-header p{
+
+.top-header p {
     color: gray;
     margin-top: 8px;
 }
-.cards{
+
+/* ===========================
+   Dashboard Cards
+=========================== */
+
+.cards {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
 }
-.card{
-    background-color: white;
+
+.card {
+    background: white;
     padding: 25px;
     border-radius: 12px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.08);
     text-align: center;
 }
-.card i{
+
+.card i {
     font-size: 35px;
     color: #3B82F6;
     margin-bottom: 15px;
 }
-.card h2{
+
+.card h2 {
     font-size: 30px;
     color: #1E293B;
     margin-bottom: 10px;
 }
-.card p{
+
+.card p {
     color: gray;
 }
-/* Recent Applications Table Styling */
-.recent-applications{
-    margin-top:40px;
-    background:white;
-    padding:20px;
-    border-radius:12px;
-    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+
+/* ===========================
+   Recent Applications
+=========================== */
+
+.recent-applications {
+    margin-top: 40px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
 }
 
 .recent-applications h2{
@@ -111,7 +181,7 @@ th{
     font-weight:600;
 }
 
-applied{
+.applied{
     background:#FFF3CD;
     color:#856404;
 }

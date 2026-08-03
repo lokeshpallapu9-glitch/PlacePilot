@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlacePilot</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+        <h2 class="logo">
+            <i class="fa-solid fa-paper-plane"></i>
+            PlacePilot
+        </h2>
+
+        <nav>
+            <ul>
+                <li>
+                    <a href="dashboard.html">
+                        <i class="fa-solid fa-house"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="companies.html">
+                        <i class="fa-solid fa-building"></i>
+                        Companies
+                    </a>
+                </li>
+
+                <li class="active">
+                    <a href="applications.html">
+                        <i class="fa-solid fa-file"></i>
+                        Applications
+                    </a>
+                </li>
+
+                <li>
+                    <a href="interviews.html">
+                        <i class="fa-solid fa-user-group"></i>
+                        Interviews
+                    </a>
+                </li>
+
+                <li>
+                    <a href="journal.html">
+                        <i class="fa-solid fa-book"></i>
+                        Journal
+                    </a>
+                </li>
+
+                <li>
+                    <a href="analytics.html">
+                        <i class="fa-solid fa-chart-column"></i>
+                        Analytics
+                    </a>
+                </li>
+
+                <li>
+                    <a href="settings.html">
+                        <i class="fa-solid fa-gear"></i>
+                        Settings
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <header class="top-header">
+
+            <h1>Applications</h1>
+
+            <p>Welcome back, Lokesh 👋</p>
+
+            <div class="header-buttons">
+
+                <button id="addBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Application
+                </button>
+
+                <button id="logoutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </button>
+
+            </div>
+
+        </header>
+        <section class="recent-applications">
+
+            <h2>Recent Applications</h2>
+
+            <div class="search-container">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="🔍 Search by Company or Role"
+                >
+            </div>
+            <div class="filter-container">
+
+                <button class="filterBtn active" data-status="All">All</button>
+
+                <button class="filterBtn" data-status="Applied">Applied</button>
+
+                <button class="filterBtn" data-status="Interview">Interview</button>
+
+                <button class="filterBtn" data-status="Selected">Selected</button>
+
+                <button class="filterBtn" data-status="Rejected">Rejected</button>
+
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="applicationTableBody">
+                    
+                </tbody>
+
+            </table>
+
+        </section>
+    </main>
+    </div>
+    <!-- Add Application Modal -->
+    <div id="applicationModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>Add New Application</h2>
+
+        <form id="applicationForm">
+
+            <label for="company">Company</label>
+            <input type="text" id="company" placeholder="Enter company name">
+
+            <label for="role">Role</label>
+            <input type="text" id="role" placeholder="Enter role">
+
+            <label for="status">Status</label>
+            <select id="status">
+                <option>Applied</option>
+                <option>Interview</option>
+                <option>Selected</option>
+                <option>Rejected</option>
+            </select>
+
+            <label for="interviewDate">Interview Date</label>
+            <input type="date" id="interviewDate">
+            <div class="modal-buttons">
+                <button type="button" id="cancelBtn">Cancel</button>
+                <button type="submit" id="saveBtn">Save</button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+    <div id="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+</html>

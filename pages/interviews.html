@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interviews | PlacePilot</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/interviews.css">
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <h2 class="logo">
+            <i class="fa-solid fa-paper-plane"></i>
+            PlacePilot
+        </h2>
+
+        <nav>
+            <ul>
+
+                <li>
+                    <a href="dashboard.html">
+                        <i class="fa-solid fa-house"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="companies.html">
+                        <i class="fa-solid fa-building"></i>
+                        Companies
+                    </a>
+                </li>
+
+                <li>
+                    <a href="applications.html">
+                        <i class="fa-solid fa-file"></i>
+                        Applications
+                    </a>
+                </li>
+
+                <li class="active">
+                    <a href="interviews.html">
+                        <i class="fa-solid fa-user-group"></i>
+                        Interviews
+                    </a>
+                </li>
+
+                <li>
+                    <a href="journal.html">
+                        <i class="fa-solid fa-book"></i>
+                        Journal
+                    </a>
+                </li>
+
+                <li>
+                    <a href="analytics.html">
+                        <i class="fa-solid fa-chart-column"></i>
+                        Analytics
+                    </a>
+                </li>
+
+                <li>
+                    <a href="settings.html">
+                        <i class="fa-solid fa-gear"></i>
+                        Settings
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <header class="page-header">
+
+            <h1>Interviews</h1>
+
+            <button id="addInterviewBtn">
+                <i class="fa-solid fa-plus"></i>
+                Add Interview
+            </button>
+
+        </header>
+
+        <section class="table-container">
+
+            <h2>Upcoming Interviews</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Company</th>
+                        <th>Role</th>
+                        <th>Date</th>
+                        <th>Round</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="interviewTableBody">
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Modal -->
+
+<div class="modal" id="interviewModal">
+
+    <div class="modal-content">
+
+        <span class="close">&times;</span>
+
+        <h2>Add Interview</h2>
+
+        <form id="interviewForm">
+
+            <input
+                type="text"
+                id="company"
+                placeholder="Company Name"
+                required>
+
+            <input
+                type="text"
+                id="role"
+                placeholder="Role"
+                required>
+
+            <input
+                type="date"
+                id="date"
+                required>
+
+            <input
+                type="text"
+                id="round"
+                placeholder="Round (HR / Technical / Aptitude)"
+                required>
+
+            <select id="status">
+
+                <option value="Upcoming">Upcoming</option>
+                <option value="Completed">Completed</option>
+
+            </select>
+
+            <button type="submit">
+
+                Save Interview
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="../js/interviews.js"></script>
+
+</body>
+
+</html>

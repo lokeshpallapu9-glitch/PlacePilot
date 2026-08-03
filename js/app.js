@@ -122,6 +122,7 @@ saveBtn.addEventListener("click", function (event) {
             company: company,
             role: role,
             status: status,
+            date: interviewDate,
             interviewDate: interviewDate
 
         };
@@ -212,6 +213,9 @@ document.addEventListener("click", function (event) {
 });
 /* Dashboard Update Function */
 function updateDashboard() {
+    if (!totalApplications) {
+        return;
+    }
 
     let total = applications.length;
     let companies = applications.length;
@@ -237,7 +241,9 @@ function updateDashboard() {
 
 }
 function updateGoalProgress(){
-
+    if (!goalCount) {
+        return;
+    }
     const goal = 50;
 
     const completed = applications.length;
@@ -252,6 +258,9 @@ function updateGoalProgress(){
 
 }
 function updateUpcomingInterview() {
+     if (!upcomingCompany) {
+        return;
+    }
 
     const upcomingInterviews = applications.filter(function(application){
 
@@ -293,6 +302,9 @@ function updateUpcomingInterview() {
 }
 /* Chart Update Function */
 function updateChart() {
+    if (!chartCanvas || typeof Chart === "undefined") {
+        return;
+    }
 
     let applied = 0;
     let interview = 0;
@@ -512,13 +524,17 @@ function applyFilters() {
 
 }
 
-searchInput.addEventListener("input", function () {
+if (searchInput) {
 
-    currentSearch = searchInput.value.toLowerCase().trim();
+    searchInput.addEventListener("input", function () {
 
-    applyFilters();
+        currentSearch = searchInput.value.toLowerCase().trim();
 
-});
+        applyFilters();
+
+    });
+
+}
 
 const filterButtons = document.querySelectorAll(".filterBtn");
 
